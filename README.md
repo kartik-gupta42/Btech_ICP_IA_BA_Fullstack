@@ -30,6 +30,14 @@ npm run dev
 
 Open `http://localhost:5173`, then start the agent (`npm run dev -w agent` if not using the combined command). The agent shows a pairing code in its status window. Pair it under Devices before starting a focus session.
 
+### Local environment
+
+Create each local file from its example and set only values for your own machine. At minimum the server needs a local or Atlas `MONGO_URI`, a long random `JWT_SECRET`, and a comma-separated `CLIENT_URL`. The client needs `VITE_API_URL` and `VITE_AGENT_URL=ws://127.0.0.1:4545`; the agent can use `AGENT_PORT=4545`. Do not commit any `.env` file.
+
+### Pairing and recovery
+
+The visible agent creates a new six-digit code when it starts. A pairing is local-only and must be initiated from the Devices page. The agent retains a non-secret local device identifier, so pairing the same running installation again updates its existing device record instead of creating a new one. Existing duplicate records are never removed automatically: use **Unpair** only after checking that the duplicate is not needed.
+
 ## Demo credentials
 
 After `npm run seed -w server`:
@@ -43,9 +51,13 @@ npm test
 npm run build
 ```
 
+The build command packages the Electron agent as well as producing the frontend bundle. For a quicker development check, run `npm run build -w client`, `npm test`, and `npm run test -w agent`.
+
 ## Windows focus behavior
 
 After the user has confirmed a session, the agent uses a PowerShell/User32 call to minimize visible windows whose title does not match the browser, agent, system-critical applications, or user allow-list. It saves the handles it minimized and restores them on manual end, expiry, the tray escape action, or agent exit. It does not terminate processes or operate invisibly.
+
+Before starting focus, confirm the browser and Focus Mode Agent are visibly available. The red **End focus and restore normal use** action in the agent window and its tray menu is the emergency exit. A focus session requires explicit confirmation and should be tested with a short duration before relying on it for regular work.
 
 ## Deployment
 

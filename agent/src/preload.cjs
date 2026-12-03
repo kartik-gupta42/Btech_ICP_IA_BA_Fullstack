@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('agent',{state:()=>ipcRenderer.invoke('state'),end:()=>ipcRenderer.invoke('end'),onState:cb=>ipcRenderer.on('state',cb)});

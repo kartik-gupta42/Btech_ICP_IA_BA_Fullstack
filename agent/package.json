@@ -1,0 +1,27 @@
+{
+  "name": "focus-mode-agent",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "build": "electron-builder --win portable",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.focusmode.agent",
+    "productName": "Focus Mode Agent",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ]
+  }
+}

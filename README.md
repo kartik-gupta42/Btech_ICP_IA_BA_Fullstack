@@ -53,6 +53,22 @@ npm run build
 
 The build command packages the Electron agent as well as producing the frontend bundle. For a quicker development check, run `npm run build -w client`, `npm test`, and `npm run test -w agent`.
 
+## API reference
+
+All API endpoints are rooted at `/api/v1`. Protected calls use `Authorization: Bearer <accessToken>` and return `{ success, data, message? }` or a consistent error object.
+
+| Area | Endpoints |
+| --- | --- |
+| Authentication | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET/PATCH /auth/me`, `PATCH /auth/password` |
+| Devices | `GET /devices`, `POST /devices/pair`, `DELETE /devices/:id` |
+| Sessions | `GET/POST /sessions`, `PATCH /sessions/:id` |
+| User configuration | `GET/PUT /allowlist`, `GET/POST /schedules`, `PATCH/DELETE /schedules/:id`, `GET /insights` |
+| Administration | `GET/PATCH /admin/users`, `GET/POST/DELETE /admin/presets`, `GET /admin/insights` |
+
+## Requirement status
+
+The Windows agent, pairing, localhost live status, consent flow, focus start/end, timed restoration, session storage, protected allow-list, analytics, user settings, and administration flows are implemented. macOS has the same `FocusController` boundary but no native implementation yet. Schedules are persisted and evaluated while the server runs; unattended automatic focus start remains intentionally unavailable until an authenticated local relay is added, so an offline agent is never remotely or silently controlled.
+
 ## Windows focus behavior
 
 After the user has confirmed a session, the agent uses a PowerShell/User32 call to minimize visible windows whose title does not match the browser, agent, system-critical applications, or user allow-list. It saves the handles it minimized and restores them on manual end, expiry, the tray escape action, or agent exit. It does not terminate processes or operate invisibly.

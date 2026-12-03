@@ -24,12 +24,12 @@ All endpoints are under `/api/v1`, use JSON and return `{ success, data }` or `{
 
 | Area | Endpoints |
 | --- | --- |
-| Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`; `GET /auth/me` |
+| Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`; `GET/PATCH /auth/me`, `PATCH /auth/password` |
 | Devices | `GET /devices`, `POST /devices/pair`, `DELETE /devices/:id` |
 | Sessions | `GET/POST /sessions`, `PATCH /sessions/:id` |
 | Config | `GET/PUT /allowlist`, `GET/POST /schedules`, `PATCH/DELETE /schedules/:id` |
 | Analytics | `GET /insights` |
-| Admin | `GET /admin/users`, `GET/POST /admin/presets` |
+| Admin | `GET/PATCH /admin/users`, `GET/POST/DELETE /admin/presets`, `GET /admin/insights` |
 
 ## Known limitations
 

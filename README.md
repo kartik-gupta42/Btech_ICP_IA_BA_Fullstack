@@ -64,6 +64,7 @@ All API endpoints are rooted at `/api/v1`. Protected calls use `Authorization: B
 | Sessions | `GET/POST /sessions`, `PATCH /sessions/:id` |
 | User configuration | `GET/PUT /allowlist`, `GET/POST /schedules`, `PATCH/DELETE /schedules/:id`, `GET /insights` |
 | Administration | `GET/PATCH /admin/users`, `GET/POST/DELETE /admin/presets`, `GET /admin/insights` |
+|Health | `GET /health`, `GET /api/v1/health` (public, returns status, uptime and database state) |
 
 ## Requirement status
 
